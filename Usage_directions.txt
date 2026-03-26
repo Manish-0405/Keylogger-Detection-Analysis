@@ -1,0 +1,165 @@
+=====================================================
+              KEYLOGGER DETECTION SYSTEM
+                 USAGE INSTRUCTIONS
+=====================================================
+
+This project consists of three independent components:
+
+1. Java Analysis Service (Spring Boot)        → Port 8081
+2. Python Backend Agent (Flask + psutil)      → Port 5000
+3. React Frontend (User Interface)            → Port 3000
+
+All three components must be running simultaneously
+for the system to work correctly.
+
+-----------------------------------------------------
+1. PREREQUISITES
+-----------------------------------------------------
+Install the following tools on your system:
+
+✓ Java JDK 11 or later
+✓ Apache Maven
+✓ Python 3.8+ 
+✓ pip (Python package manager)
+✓ Node.js and npm
+✓ A modern web browser (Chrome/Edge)
+
+Optional:
+✓ Visual Studio Code for editing and running the project
+
+-----------------------------------------------------
+2. HOW TO RUN THE JAVA ANALYSIS SERVICE 
+   (Folder: analysis-java)
+-----------------------------------------------------
+1. Open the analysis-java folder in VS Code or terminal.
+2. Run the following command:
+
+   mvn spring-boot:run
+
+3. Wait until the console displays:
+
+   "Tomcat started on port(s): 8081"
+
+✓ The Java backend is now running at:
+  http://localhost:8081/api/v1/analyze
+
+-----------------------------------------------------
+3. HOW TO RUN THE PYTHON BACKEND AGENT 
+   (Folder: backend-python)
+-----------------------------------------------------
+1. Open a new terminal and navigate to backend-python.
+2. (Recommended) Create a virtual environment:
+
+   python -m venv venv
+
+3. Activate the environment:
+
+   Windows:
+      venv\Scripts\activate
+   Linux/Mac:
+      source venv/bin/activate
+
+4. Install required packages:
+
+   pip install -r requirements.txt
+
+5. Run the Python backend:
+
+   python app.py
+
+6. You should now see:
+   "* Running on http://127.0.0.1:5000/"
+
+✓ The Python agent is now live.
+
+-----------------------------------------------------
+4. HOW TO RUN THE REACT FRONTEND
+   (Folder: frontend-react)
+-----------------------------------------------------
+1. Open frontend-react in a new terminal.
+2. Install dependencies:
+
+   npm install
+
+3. Start the UI:
+
+   npm start
+
+4. A browser window will open automatically:
+   http://localhost:3000
+
+✓ The frontend is now running.
+
+-----------------------------------------------------
+5. USING THE APPLICATION
+-----------------------------------------------------
+1. Ensure ALL THREE SERVICES are running:
+   - Java (8081)
+   - Python (5000)
+   - React (3000)
+
+2. Visit the frontend in your browser:
+   http://localhost:3000
+
+3. Click "Initiate Scan".
+
+4. The system will:
+   a. React → sends scan request to Python
+   b. Python → collects processes using psutil
+   c. Python → sends process list to Java
+   d. Java → analyzes processes heuristically
+   e. Java → returns list of threats
+   f. React UI → displays results
+
+5. The final scan report will show:
+   - Process Name
+   - PID
+   - Suspicion Score
+   - Threat Level (Low/Medium/High/Critical)
+   - Reasons for detection
+
+-----------------------------------------------------
+6. OPTIONAL TEST PROCESS
+-----------------------------------------------------
+For demo/testing, you can run a CPU-intensive script:
+
+   python cpu_spiker.py
+
+This will create a suspicious process that should show up
+in the final scan results.
+
+-----------------------------------------------------
+7. COMMON ISSUES & FIXES
+-----------------------------------------------------
+Issue: Java service not reachable
+Fix:
+  Ensure port 8081 is not in use.
+  Restart the Java backend.
+
+Issue: Python backend not responding
+Fix:
+  Make sure virtual environment is activated.
+  Install missing dependencies with:
+
+      pip install -r requirements.txt
+
+Issue: React shows "Scan failed"
+Fix:
+  Ensure both Python and Java services are running.
+
+-----------------------------------------------------
+8. PROJECT STRUCTURE OVERVIEW
+-----------------------------------------------------
+analysis-java/        → Spring Boot heuristic engine
+backend-python/       → Process collector + bridge service
+frontend-react/       → UI for scanning and viewing threats
+
+-----------------------------------------------------
+9. CONTACT / SUPPORT
+-----------------------------------------------------
+For any issues, refer to internal project documentation
+or faculty guidelines.
+
+=====================================================
+END OF FILE
+=====================================================

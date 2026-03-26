@@ -1,0 +1,43 @@
+# Docker Compose file to orchestrate the entire Keylogger Detection Suite
+version: '3.8'
+
+services:
+  python-backend:
+    build: 
+      context: ./backend-python
+    ports:
+      - "${PYTHON_PORT:-5000}:${PYTHON_PORT:-5000}"
+    env_file:
+      - .env
+    environment:
+      - JAVA_ANALYSIS_URL=http://java-analysis:${JAVA_PORT:-8081}/api/v1/analyze
+    depends_on:
+      - java-analysis
+    volumes:
+      # Mount host /proc to allow psutil to see host processes (Linux hosts)
+      - /proc:/proc:ro
+    # Run container with enough privileges to read system processes
+    privileged: true
+
+  java-analysis:
+    build: 
+      context: ./analysis-java
+    ports:
+      - "${JAVA_PORT:-8081}:${JAVA_PORT:-8081}"
+    env_file:
+      - .env
+
+  react-frontend:
+    build: 
+      context: ./frontend-react
+    ports:
+      - "${REACT_PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      - REACT_APP_API_URL=http://localhost:${PYTHON_PORT:-5000}
+    depends_on:
+      - python-backend
+
+# Note: On Windows, extracting process info from the host via Docker requires specific configurations.
+# This config is standardized for general deployment and Linux host monitoring.
